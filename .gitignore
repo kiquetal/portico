@@ -1,0 +1,17 @@
+# Kubernetes / kustomize build output
+*.rendered.yaml
+rendered/
+
+# Local secrets — never commit a key, a cookie secret or a kubeconfig
+*.key
+*.pem
+*.crt
+kubeconfig*
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
