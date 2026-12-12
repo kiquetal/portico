@@ -6,5 +6,5 @@
 #
 # Done when:  scripts/check.sh   ->  "PASS /  -> hello"
 #
-# (Exercise 5 adds a second rule to THIS file for /api. Keep the `/` rule last
-#  in your head: Gateway API picks the longest matching prefix, not the first.)
+# (Exercise 5 adds a SECOND HTTPRoute for /api. Two routes on one Gateway are fine:
+#  Gateway API picks the longest matching prefix, not the first one.)
