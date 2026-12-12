@@ -1,0 +1,14 @@
+# EXERCISE 1 — Gateway
+#
+# Write a Gateway API `Gateway` with:
+#   - name:        lab               (Istio names the Service lab-istio; cloudflared points there)
+#   - namespace:   lab-ingress
+#   - class:       istio
+#   - one HTTP listener on port 80
+#   - allowedRoutes that let HTTPRoutes from OTHER namespaces attach
+#     (your routes will live in ambient-lab)
+#
+# Done when:  kubectl -n lab-ingress get gateway lab   ->  PROGRAMMED=True
+#             kubectl -n lab-ingress get svc lab-istio exists
+#
+# Why plain HTTP: TLS ends at Cloudflare; the tunnel -> Gateway hop stays in the cluster.

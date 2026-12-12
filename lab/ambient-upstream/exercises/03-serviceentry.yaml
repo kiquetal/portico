@@ -1,0 +1,14 @@
+# EXERCISE 3 — ServiceEntry
+#
+# Register the external upstream so the mesh knows its name:
+#   host:        httpbin.org
+#   port:        80, protocol HTTP, name http      <- plain on purpose, see exercise 4
+#   location:    MESH_EXTERNAL
+#   resolution:  DNS
+#
+# Questions to answer in progress.md:
+#   - Which namespace should it live in, and what does exportTo change?
+#   - Why declare port 80 when the real upstream only speaks 443?
+#
+# Done when:  istioctl ps   shows the gateway proxy received the new cluster, or
+#             istioctl proxy-config cluster deploy/lab-istio -n lab-ingress | grep httpbin

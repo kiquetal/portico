@@ -1,0 +1,11 @@
+# EXERCISE 4 — DestinationRule (TLS origination)
+#
+# The route speaks HTTP to httpbin.org:80 inside the mesh; the proxy must open
+# TLS toward the real upstream on 443.
+#   host:        httpbin.org
+#   trafficPolicy: portLevelSettings for port 80 -> tls.mode SIMPLE
+#   (hint: the ServiceEntry port is 80 but the connection must reach :443.
+#    Look at `targetPort` on the ServiceEntry port, and at `sni`.)
+#
+# Done when:  the /api check passes. Without this rule you get a 400 or a
+#             plain-HTTP redirect from the upstream, not a TLS error.

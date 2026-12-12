@@ -1,0 +1,11 @@
+# EXERCISE 5 — HTTPRoute for /api -> the ServiceEntry
+#
+# Add a rule: PathPrefix /api goes to the external host httpbin.org:80.
+#   - backendRef is NOT a Service. Istio accepts
+#       group: networking.istio.io, kind: Hostname, name: httpbin.org, port: 80
+#   - strip the prefix: /api/get must reach the upstream as /get
+#     (URLRewrite filter, ReplacePrefixMatch)
+#   - rewrite the Host header to httpbin.org (same filter, `hostname`),
+#     otherwise the upstream sees the Cloudflare hostname and answers 404/421
+#
+# Done when:  scripts/check.sh   ->  "PASS /api/get -> httpbin (prefix stripped, Host rewritten)"
