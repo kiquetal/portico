@@ -1,0 +1,14 @@
+# Two namespaces on purpose:
+#   ambient-lab  workloads. Labelled ambient: ztunnel gives them mTLS, no sidecars.
+#   lab-ingress  the Gateway (Envoy) and cloudflared. NOT labelled ambient.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ambient-lab
+  labels:
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-ingress
