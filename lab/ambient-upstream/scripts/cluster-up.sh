@@ -14,13 +14,14 @@ kubectl config use-context "$PROFILE"
 # Gateway API CRDs are not bundled with Kubernetes or with Istio.
 kubectl apply -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/${GATEWAY_API_VERSION}/standard-install.yaml"
 
-helm repo add istio https://istio-release.storage.googleapis.com/charts >/dev/null 2>&1 || true
-helm repo update istio >/dev/null
+# Charts come from the OCI registry. The classic Helm repo
+# (istio-release.storage.googleapis.com/charts) returned 403 on 2026-12-12.
+CHARTS="oci://gcr.io/istio-release/charts"
 
 # Order matters: base (CRDs) -> istiod -> cni -> ztunnel.
-helm upgrade --install istio-base istio/base   -n istio-system --create-namespace --version "$ISTIO_VERSION" --wait
-helm upgrade --install istiod     istio/istiod -n istio-system --version "$ISTIO_VERSION" --set profile=ambient --wait
-helm upgrade --install istio-cni  istio/cni    -n istio-system --version "$ISTIO_VERSION" --set profile=ambient --wait
-helm upgrade --install ztunnel    istio/ztunnel -n istio-system --version "$ISTIO_VERSION" --wait
+helm upgrade --install istio-base "$CHARTS/base"    -n istio-system --create-namespace --version "$ISTIO_VERSION" --wait
+helm upgrade --install istiod     "$CHARTS/istiod"  -n istio-system --version "$ISTIO_VERSION" --set profile=ambient --wait
+helm upgrade --install istio-cni  "$CHARTS/cni"     -n istio-system --version "$ISTIO_VERSION" --set profile=ambient --wait
+helm upgrade --install ztunnel    "$CHARTS/ztunnel" -n istio-system --version "$ISTIO_VERSION" --wait
 
 kubectl -n istio-system get pods
